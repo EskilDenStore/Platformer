@@ -271,7 +271,6 @@ GameObject:
   - component: {fileID: 433959150}
   - component: {fileID: 433959149}
   - component: {fileID: 433959148}
-  - component: {fileID: 433959153}
   - component: {fileID: 433959147}
   m_Layer: 0
   m_Name: Player
@@ -324,6 +323,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   speed: 1500
   maxSpeed: 25
+  jumpStrength: 20
+  jumpBuffer: 0.1
+  groundFilter:
+    useTriggers: 1
+    useLayerMask: 0
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 30
 --- !u!61 &433959149
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -334,7 +349,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 02b226748ed7a784ab9064fd9d6d8ac0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -473,19 +488,6 @@ Transform:
   - {fileID: 519420032}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &433959153
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 433959146}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63c7584c376e47746bc72d9a3478ba2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  jumpStrength: 20
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -737,6 +739,10 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 4645570910355718216
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
     - rid: 8661777347273556163
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
@@ -744,7 +750,7 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 4645570910355718216
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
