@@ -10,7 +10,7 @@ public class PlayerAttacks : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (body.IsTouchingLayers(LayerMask.GetMask("Enemy")))
+        if (body.IsTouchingLayers(LayerMask.GetMask("Enemy"))) 
         {
             FindAnyObjectByType<LevelManager>().RestartScene();
         }
